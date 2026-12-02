@@ -3,7 +3,14 @@
     "id": "megalovania",
     "name": "MEGALOVANIA",
     "creator": "Toby Fox",
-    "image": "Msuic Images/Bad Time Simulator Image.png",
+    "image": "Music Images/Bad Time Simulator Image.png",
+    "audio": "megalovania.mp3"
+  },
+  {
+    "id": "Vs-Lancer",
+    "name": "Vs Lancer",
+    "creator": "Toby Fox",
+    "image": "Music Images/Lancer on his bike.png",
     "audio": "megalovania.mp3"
   }
 ]
