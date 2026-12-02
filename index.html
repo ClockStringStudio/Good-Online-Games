@@ -2,11 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Good Online Games</title>
+  <title>Website & Game Finder</title>
   
-  <!-- CSS Styling Rules [1] -->
+  <!-- CSS Styling Rules -->
   <style>
     body { font-family: Arial, sans-serif; background: #121212; color: white; padding: 20px; }
+
+    /* Button styling for Music Library sub-site */
+    .music-btn { 
+      display: inline-block; 
+      padding: 10px 15px; 
+      background: #4da6ff; 
+      color: #000; 
+      font-weight: bold; 
+      text-decoration: none; 
+      border-radius: 5px; 
+      margin-bottom: 15px; 
+      transition: background 0.2s;
+    }
+    .music-btn:hover { background: #3385d6; }
+
     #searchBar { width: 100%; padding: 12px; font-size: 16px; margin-bottom: 20px; border-radius: 5px; box-sizing: border-box; }
 
     .game-card { background: #1e1e1e; padding: 15px; margin-bottom: 10px; border-radius: 5px; cursor: pointer; border: 1px solid #333; }
@@ -39,22 +54,29 @@
 <body>
 
   <h1>Website & Game Finder</h1>
+
+  <!-- 🎵 Music Sub-site Link Button (Placed ABOVE the search bar) -->
+  <div>
+    <a href="Music/" class="music-btn">🎵 Visit Music Library</a>
+  </div>
+
+  <!-- Search Bar Filter Input -->
   <input type="text" id="searchBar" onkeyup="filterGames()" placeholder="Search by name, creator, status, or tags...">
 
   <!-- Container for dynamic game cards -->
   <div id="gameList"></div>
 
-  <!-- Detail Modal Window -->
+  <!-- Detail Modal Window [1] -->
   <div id="detailModal" class="modal">
     <div class="modal-content">
       <span class="close-btn" onclick="closeDetails()">&times;</span>
       <h2 id="modalName"></h2>
       <p><strong>Creator:</strong> <span id="modalCreator"></span> | <strong>Status:</strong> <span id="modalStatus"></span></p>
 
-      <!-- Screenshot Image Element for Repository Files -->
+      <!-- Screenshot Image Element for Repository Files [1] -->
       <img id="modalImage" src="" alt="Game Screenshot" style="width: 100%; max-height: 250px; object-fit: contain; border-radius: 5px; margin-bottom: 15px; display: none;">
 
-      <!-- Ratings Grid Layout [2] -->
+      <!-- Ratings Grid Layout [1] -->
       <div class="ratings-grid">
         <div class="rating-item"><strong>Sans:</strong> <span id="modalSans"></span></div>
         <div class="rating-item"><strong>Gameplay:</strong> <span id="modalGameplay"></span></div>
@@ -65,13 +87,13 @@
         <div class="overall-score">Overall Score: <span id="modalOverall"></span></div>
       </div>
 
-      <!-- Review Text Box [2] -->
+      <!-- Review Text Box [1] -->
       <div class="review-box">
         <strong>Review:</strong>
         <p id="modalReview" style="margin-top: 5px;"></p>
       </div>
 
-      <!-- Launch Button Link [2] -->
+      <!-- Launch Button Link [1] -->
       <a id="modalLink" class="play-link" href="" target="_blank">Launch Game / Website 🔗</a>
     </div>
   </div>
@@ -80,14 +102,12 @@
   <script>
     let gamesData = [];
 
-    // 1. Fetch JSON database
     fetch('games.json')
       .then(response => {
         if (!response.ok) throw new Error('Failed to load games.json');
         return response.json();
       })
       .then(data => {
-        // Exclude template entries marked hidden: true
         gamesData = data.filter(game => !game.hidden);
         renderGames(gamesData);
       })
@@ -97,7 +117,6 @@
           '<p style="color: #ff6b6b;">Failed to load games.json. Please check your JSON syntax in GitHub.</p>';
       });
 
-    // 2. Render cards to the page
     function renderGames(games) {
       const container = document.getElementById('gameList');
       container.innerHTML = '';
@@ -121,7 +140,6 @@
       });
     }
 
-    // 3. Search Bar Filter
     function filterGames() {
       const query = document.getElementById('searchBar').value.toLowerCase();
       const filtered = gamesData.filter(game => {
@@ -133,13 +151,11 @@
       renderGames(filtered);
     }
 
-    // 4. Populate and open Modal Window
     function openDetails(game) {
       document.getElementById('modalName').innerText = game.name;
       document.getElementById('modalCreator').innerText = game.creator;
       document.getElementById('modalStatus').innerText = game.status;
       
-      // Load repository image file if provided in JSON
       const imgElement = document.getElementById('modalImage');
       if (game.image) {
         imgElement.src = game.image;
@@ -149,7 +165,6 @@
         imgElement.style.display = "none";
       }
 
-      // Populate rating values
       document.getElementById('modalSans').innerText = game.sans ? "Yes" : "No";
       document.getElementById('modalGameplay').innerText = game.gameplay !== undefined ? `${game.gameplay}/5` : "N/A";
       document.getElementById('modalSound').innerText = game.soundEffects !== undefined ? `${game.soundEffects}/5` : "N/A";
@@ -164,12 +179,10 @@
       document.getElementById('detailModal').style.display = "block";
     }
 
-    // 5. Close Modal Box
     function closeDetails() {
       document.getElementById('detailModal').style.display = "none";
     }
 
-    // Close modal if background overlay is clicked
     window.onclick = function(event) {
       const modal = document.getElementById('detailModal');
       if (event.target === modal) {
