@@ -3,7 +3,7 @@
     "id": "megalovania",
     "name": "MEGALOVANIA",
     "creator": "Toby Fox",
-    "image": "../Images/Bad Time Simulator Image.png",
+    "image": "Msuic Images/Bad Time Simulator Image.png",
     "audio": "megalovania.mp3"
   }
 ]
