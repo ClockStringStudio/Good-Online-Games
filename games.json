@@ -1,1 +1,36 @@
-
+[
+  {
+    "id": "bad-time-sim",
+    "name": "Bad Time Simulator",
+    "hidden": false,
+    "creator": "Creator Name Here",
+    "link": "https://example.com",
+    "status": "Completed or Beta",
+    "sans": true,
+    "gameplay": 5,
+    "soundEffects": 5,
+    "music": 5,
+    "controls": 5,
+    "looks": 5,
+    "overall": 10,
+    "review": "Write your detailed review here.",
+    "tags": ["tag1", "tag2", "tag3"]
+  },
+  {
+    "id": "game-id-here",
+    "name": "Game Name Here",
+    "hidden": true,
+    "creator": "Creator Name Here",
+    "link": "https://example.com",
+    "status": "Completed or Beta",
+    "sans": true,
+    "gameplay": 5,
+    "soundEffects": 5,
+    "music": 5,
+    "controls": 5,
+    "looks": 5,
+    "overall": 10,
+    "review": "Write your detailed review here.",
+    "tags": ["tag1", "tag2", "tag3"]
+  }
+]
