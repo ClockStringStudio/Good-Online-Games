@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Good Online Games - Music Player</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #121212; color: white; padding: 20px; }
+    h1 { text-align: center; color: #4da6ff; margin-bottom: 25px; }
+    
+    /* Columns of boxes layout */
+    .song-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Individual Song Card Box */
+    .song-card {
+      background: #1e1e1e;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    .song-image {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      background: #000;
+    }
+
+    .song-title { font-size: 18px; font-weight: bold; color: #ffffff; margin-bottom: 4px; }
+    .song-id { font-size: 12px; color: #888; margin-bottom: 6px; font-weight: monospace; }
+    .song-creator { font-size: 14px; color: #4da6ff; margin-bottom: 15px; }
+
+    /* Controls & Timeline */
+    .timeline-container { width: 100%; margin-bottom: 12px; }
+    .timeline { width: 100%; cursor: pointer; accent-color: #4da6ff; }
+    
+    .button-group { display: flex; gap: 10px; width: 100%; }
+    .control-btn {
+      flex: 1;
+      padding: 8px 12px;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .play-btn { background: #4da6ff; color: #000; }
+    .play-btn:hover { background: #3385d6; }
+    .restart-btn { background: #333; color: #fff; }
+    .restart-btn:hover { background: #444; }
+  </style>
+</head>
+<body>
+
+  <h1>🎵 Music Library</h1>
+
+  <!-- Columns Container -->
+  <div id="songContainer" class="song-grid"></div>
+
+  <script>
+    let songsData = [];
+
+    // Load songs from songs.json
+    fetch('songs.json')
+      .then(response => {
+        if (!response.ok) throw new Error('Failed to load songs.json');
+        return response.json();
+      })
+      .then(data => {
+        songsData = data;
+        renderSongs(songsData);
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        document.getElementById('songContainer').innerHTML = 
+          '<p style="color: #ff6b6b; grid-column: 1/-1;">Error loading songs.json file.</p>';
+      });
+
+    function renderSongs(songs) {
+      const container = document.getElementById('songContainer');
+      container.innerHTML = '';
+
+      songs.forEach(song => {
+        // Create HTML5 Audio Object
+        const audio = new Audio(song.audio);
+
+        // Build Card Box Element
+        const card = document.createElement('div');
+        card.className = 'song-card';
+
+        card.innerHTML = `
+          <img class="song-image" src="${song.image || ''}" alt="${song.name}">
+          <div class="song-title">${song.name}</div>
+          <div class="song-id">ID: ${song.id}</div>
+          <div class="song-creator"><strong>Creator:</strong> ${song.creator}</div>
+          
+          <div class="timeline-container">
+            <input type="range" class="timeline" value="0" min="0" max="100">
+          </div>
+
+          <div class="button-group">
+            <button class="control-btn play-btn">▶ Play</button>
+            <button class="control-btn restart-btn">🔄 Restart</button>
+          </div>
+        `;
+
+        const playBtn = card.querySelector('.play-btn');
+        const restartBtn = card.querySelector('.restart-btn');
+        const timeline = card.querySelector('.timeline');
+
+        // Play / Pause Toggle
+        playBtn.onclick = () => {
+          if (audio.paused) {
+            // Pause all other playing audio tracks on the page
+            document.querySelectorAll('audio').forEach(a => a.pause());
+            audio.play();
+            playBtn.innerText = '⏸ Pause';
+          } else {
+            audio.pause();
+            playBtn.innerText = '▶ Play';
+          }
+        };
+
+        // Restart Song
+        restartBtn.onclick = () => {
+          audio.currentTime = 0;
+          timeline.value = 0;
+          if (audio.paused) {
+            audio.play();
+            playBtn.innerText = '⏸ Pause';
+          }
+        };
+
+        // Update Timeline Slider as Audio Plays
+        audio.ontimeupdate = () => {
+          if (audio.duration) {
+            const progress = (audio.currentTime / audio.duration) * 100;
+            timeline.value = progress;
+          }
+        };
+
+        // Seek Audio when Timeline Slider is Dragged
+        timeline.oninput = () => {
+          if (audio.duration) {
+            audio.currentTime = (timeline.value / 100) * audio.duration;
+          }
+        };
+
+        // Reset Play Button when Track Reaches End
+        audio.onended = () => {
+          playBtn.innerText = '▶ Play';
+          timeline.value = 0;
+        };
+
+        container.appendChild(card);
+      });
+    }
+  </script>
+
+</body>
+</html>
