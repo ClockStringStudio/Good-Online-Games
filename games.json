@@ -18,6 +18,24 @@
     "tags": ["Undertale", "Sans"]
   },
   {
+    "id": "scampton-fight",
+    "name": "Scampton the Great",
+    "image": "Scampton The Great.png",
+    "hidden": false,
+    "creator": "ShadowMantleKnight",
+    "link": "https://codetorch.net/projects/253698",
+    "status": "Completed",
+    "sans": false,
+    "gameplay": 4,
+    "soundEffects": 5,
+    "music": 5,
+    "controls": 5,
+    "looks": 5,
+    "overall": 9.5,
+    "review": "A really Good Remake Of a Really Good Fangame of Deltarune.",
+    "tags": ["Deltarune", "Secret Boss"]
+  },
+  {
     "id": "game-id-here",
     "name": "Game Name Here",
     "image": "Image Name here (with .png)",
