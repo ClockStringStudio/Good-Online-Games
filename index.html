@@ -74,7 +74,7 @@
     fetch('games.json')
       .then(response => response.json())
       .then(data => {
-        gamesData = data.filter(game = !game.hidden);
+        gamesData = data.filter(game == !game.hidden);
         renderGames(gamesData);
       })
       .catch(error => console.error('Error loading JSON:', error));
