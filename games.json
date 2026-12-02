@@ -2,7 +2,7 @@
   {
     "id": "bad-time-sim",
     "name": "Bad Time Simulator",
-    "image": "Bad Time Simulator Image.png",
+    "image": "Images/Bad Time Simulator Image.png",
     "hidden": false,
     "creator": "jcw87",
     "link": "https://jcw87.github.io/c2-sans-fight/",
@@ -20,7 +20,7 @@
   {
     "id": "scampton-fight",
     "name": "Scampton the Great",
-    "image": "Scampton The Great.png",
+    "image": "Images/Scampton The Great.png",
     "hidden": false,
     "creator": "ShadowMantleKnight",
     "link": "https://codetorch.net/projects/253698",
@@ -38,7 +38,7 @@
   {
     "id": "Deltarune-Menu",
     "name": "DEVICE_MENU",
-    "image": "DEVICE_KNIGHT.png",
+    "image": "Images/DEVICE_KNIGHT.png",
     "hidden": false,
     "creator": "shadowcrystal",
     "link": "https://shadowcrystal.dev/DEVICE_MENU/",
@@ -56,7 +56,7 @@
   {
     "id": "Deltarune-Sim",
     "name": "DeltaruneSim",
-    "image": "DeltaruneSim.png",
+    "image": "Images/DeltaruneSim.png",
     "hidden": false,
     "creator": "Idk",
     "link": "https://deltarunesim.com/",
@@ -74,7 +74,7 @@
   {
     "id": "Mario-64",
     "name": "Super Mario 64 PC port",
-    "image": "Super Mario 64.png",
+    "image": "Images/Super Mario 64.png",
     "hidden": false,
     "creator": "Nintendo",
     "link": "https://notan127.github.io/SM64-PC-Port-WebGL/",
@@ -92,7 +92,7 @@
   {
     "id": "game-id-here",
     "name": "Game Name Here",
-    "image": "Image Name here (with .png)",
+    "image": "Images/Image Name here (with .png)",
     "hidden": true,
     "creator": "Creator Name Here",
     "link": "https://example.com",
