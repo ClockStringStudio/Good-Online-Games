@@ -12,5 +12,12 @@
     "creator": "Toby Fox",
     "image": "Music Images/Lancer on his bike.png",
     "audio": "Vs Lancer.mp3"
+  },
+  {
+    "id": "Big-Shot",
+    "name": "Big Shot",
+    "creator": "Toby Fox",
+    "image": "Music Images/Big Shot.png",
+    "audio": "Big Shot.mp3"
   }
 ]
