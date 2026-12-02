@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Good Online Games</title>
+  <title>Website & Game Finder</title>
   <style>
     body { font-family: Arial, sans-serif; background: #121212; color: white; padding: 20px; }
     #searchBar { width: 100%; padding: 12px; font-size: 16px; margin-bottom: 20px; border-radius: 5px; box-sizing: border-box; }
@@ -72,16 +72,31 @@
     let gamesData = [];
 
     fetch('games.json')
-      .then(response => response.json())
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        return response.json();
+      })
       .then(data => {
-        gamesData = data.filter(game == !game.hidden);
+        // Excludes games marked hidden: true
+        gamesData = data.filter(game => !game.hidden);
         renderGames(gamesData);
       })
-      .catch(error => console.error('Error loading JSON:', error));
+      .catch(error => {
+        console.error('Error loading JSON:', error);
+        document.getElementById('gameList').innerHTML = 
+          '<p style="color: #ff6b6b;">Failed to load games.json. Please check your JSON file for syntax errors or check the browser console.</p>';
+      });
 
     function renderGames(games) {
       const container = document.getElementById('gameList');
       container.innerHTML = '';
+
+      if (games.length === 0) {
+        container.innerHTML = '<p>No games found matching your search.</p>';
+        return;
+      }
 
       games.forEach(game => {
         const card = document.createElement('div');
@@ -90,7 +105,7 @@
         
         card.innerHTML = `
           <div class="game-title">${game.name}</div>
-          <p><strong>Creator:</strong> ${game.creator} | <strong>Status:</strong> ${game.status} | <strong>Overall:</strong> ${game.overall}/10</p>
+          <p><strong>Creator:</strong> ${game.creator} | <strong>Status:</strong> ${game.status} | <strong>Overall:</strong> ${game.overall !== undefined ? game.overall + '/10' : 'N/A'}</p>
         `;
         
         container.appendChild(card);
@@ -113,10 +128,8 @@
       document.getElementById('modalCreator').innerText = game.creator;
       document.getElementById('modalStatus').innerText = game.status;
       
-      // Formats Boolean (true/false) to Yes/No
       document.getElementById('modalSans').innerText = game.sans ? "Yes" : "No";
       
-      // Formats Numbers to display with /5 or /10
       document.getElementById('modalGameplay').innerText = game.gameplay !== undefined ? `${game.gameplay}/5` : "N/A";
       document.getElementById('modalSound').innerText = game.soundEffects !== undefined ? `${game.soundEffects}/5` : "N/A";
       document.getElementById('modalMusic').innerText = game.music !== undefined ? `${game.music}/5` : "N/A";
@@ -124,13 +137,20 @@
       document.getElementById('modalLooks').innerText = game.looks !== undefined ? `${game.looks}/5` : "N/A";
       document.getElementById('modalOverall').innerText = game.overall !== undefined ? `${game.overall}/10` : "N/A";
 
-      document.getElementById('modalReview').innerText = game.review;
-      document.getElementById('modalLink').href = game.link;
+      document.getElementById('modalReview').innerText = game.review || "";
+      document.getElementById('modalLink').href = game.link || "#";
       document.getElementById('detailModal').style.display = "block";
     }
 
     function closeDetails() {
       document.getElementById('detailModal').style.display = "none";
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('detailModal');
+      if (event.target === modal) {
+        modal.style.display = "none";
+      }
     }
   </script>
 
