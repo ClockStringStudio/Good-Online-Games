@@ -90,6 +90,24 @@
     "tags": ["Mario"]
   },
   {
+    "id": "Undyne-Survival",
+    "name": "Unfair Undyne",
+    "image": "Images/Unfair Undyne.png",
+    "hidden": false,
+    "creator": "Joe Zeng",
+    "link": "https://doodle-pile.gitlab.io/unfair-undyne/v0.99/",
+    "status": "Completed",
+    "sans": false,
+    "gameplay": 5,
+    "soundEffects": 5,
+    "music": 5,
+    "controls": 4.5,
+    "looks": 4.5,
+    "overall": 9,
+    "review": "This is the Undyne fight if you never got a turn, it is very fun you should play it.",
+    "tags": ["Undertale"]
+  },
+  {
     "id": "game-id-here",
     "name": "Game Name Here",
     "image": "Images/Image Name here (with .png)",
@@ -106,23 +124,5 @@
     "overall": 10,
     "review": "Write your detailed review here.",
     "tags": ["tag1", "tag2", "tag3"]
-  },
-  {
-    "id": "Undyne-Survival",
-    "name": "Unfair Undyne",
-    "image": "Images/Unfair Undyne.png",
-    "hidden": true,
-    "creator": "Joe Zeng",
-    "link": "https://doodle-pile.gitlab.io/unfair-undyne/v0.99/",
-    "status": "Completed",
-    "sans": false,
-    "gameplay": 5,
-    "soundEffects": 5,
-    "music": 5,
-    "controls": 4.5,
-    "looks": 4.5,
-    "overall": 9,
-    "review": "This is the Undyne fight if you never got a turn, it is very fun you should play it.",
-    "tags": ["Undertale"]
   }
 ] 
