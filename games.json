@@ -2,6 +2,7 @@
   {
     "id": "bad-time-sim",
     "name": "Bad Time Simulator",
+    "image": "Bad Time Simulator Image.png",
     "hidden": false,
     "creator": "jcw87",
     "link": "https://jcw87.github.io/c2-sans-fight/",
@@ -19,6 +20,7 @@
   {
     "id": "game-id-here",
     "name": "Game Name Here",
+    "image": "Image Name here (with .png)",
     "hidden": true,
     "creator": "Creator Name Here",
     "link": "https://example.com",
