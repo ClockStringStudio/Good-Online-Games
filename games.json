@@ -68,7 +68,7 @@
     "controls": 5,
     "looks": 5,
     "overall": 10,
-    "review": "Its a Deltarune Fight Simluator, It also has Undertale bosses and some minigames cool.",
+    "review": "Its a Deltarune Fight Simluator, It also has Undertale bosses and some minigames, cool.",
     "tags": ["Deltarune", "Undertale"]
   },
   {
@@ -86,7 +86,7 @@
     "controls": 5,
     "looks": 5,
     "overall": 10,
-    "review": "This is litterly just Mario 64.",
+    "review": "This is literally just Mario 64.",
     "tags": ["Mario"]
   },
   {
@@ -128,7 +128,7 @@
   {
     "id": "UnderTale-Yellow",
     "name": "Undertale Yellow",
-    "image": "Images/Undertale_Yellow_splash_screen.png",
+    "image": "Images/Undertale Yellow splash screen.png",
     "hidden": false,
     "creator": "Team Undertale Yellow",
     "link": "https://undertaleyellow.wiki/?googsrc=ai-uk",
