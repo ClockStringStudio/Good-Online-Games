@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Unblocked Website Finder</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #121212; color: white; }
+    #searchBar { width: 100%; padding: 12px; font-size: 16px; margin-bottom: 20px; border-radius: 5px; }
+    .game-card { background: #1e1e1e; padding: 15px; margin-bottom: 10px; border-radius: 5px; }
+    .game-card a { color: #4da6ff; text-decoration: none; font-weight: bold; font-size: 18px; }
+  </style>
+</head>
+<body>
+
+  <h1>Website & Game Finder</h1>
+  <!-- Search Input Bar -->
+  <input type="text" id="searchBar" onkeyup="searchWebsites()" placeholder="Search websites or tags...">
+
+  <!-- Container for Links -->
+  <div id="websiteList">
+    <div class="game-card">
+      <a href="https://deltarunesim.com" target="_blank">DELTARUNE Fight Simulator</a>
+      <p>Play Deltarune boss fights and boss rushes directly in your browser [4].</p>
+    </div>
+
+    <div class="game-card">
+      <a href="https://codetorch.net/projects/246156" target="_blank">Scampton the Great Fight</a>
+      <p>Fan-made boss fight created on CodeTorch [6].</p>
+    </div>
+
+    <div class="game-card">
+      <a href="https://notan127.github.io/SM64-PC-Port-WebGL/classic/" target="_blank">Super Mario 64 PC Web</a>
+      <p>Play Mario 64 in-browser with full keyboard/gamepad controls [5].</p>
+    </div>
+  </div>
+
+  <script>
+    function searchWebsites() {
+      let input = document.getElementById('searchBar').value.toLowerCase();
+      let cards = document.getElementsByClassName('game-card');
+
+      for (let i = 0; i < cards.length; i++) {
+        let text = cards[i].innerText.toLowerCase();
+        if (text.includes(input)) {
+          cards[i].style.display = "";
+        } else {
+          cards[i].style.display = "none";
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
