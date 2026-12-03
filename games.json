@@ -151,7 +151,7 @@
     "creator": "Creator Name Here",
     "link": "https://turbowarp.org/596251644?googsrc=ai-uk",
     "status": "Completed",
-    "sans": False,
+    "sans": false,
     "gameplay": 5,
     "soundEffects": 4.5,
     "music": 5,
