@@ -19,5 +19,12 @@
     "creator": "Toby Fox",
     "image": "Music Images/Spamton.png",
     "audio": "BIG SHOT.mp3"
+  },
+  {
+    "id": "Guardian",
+    "name": "GUARDIAN",
+    "creator": "Toby Fox",
+    "image": "Music Images/GUARDIAN.png",
+    "audio": "GUARDIAN.mp3"
   }
 ]
