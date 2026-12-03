@@ -128,7 +128,7 @@
   {
     "id": "UnderTale-Yellow",
     "name": "Undertale Yellow",
-    "image": "Images/Undertale Yellow splash screen.png",
+    "image": "Images/PlaceHolder.png",
     "hidden": false,
     "creator": "Team Undertale Yellow",
     "link": "https://undertaleyellow.wiki/?googsrc=ai-uk",
@@ -146,7 +146,7 @@
   {
     "id": "Hard-Mode-Jevil",
     "name": "Hardmode Jevil",
-    "image": "Images/spr joker tired 0.png",
+    "image": "Images/PlaceHolder.png",
     "hidden": false,
     "creator": "LucasBr003",
     "link": "https://turbowarp.org/596251644?googsrc=ai-uk",
@@ -160,5 +160,23 @@
     "overall": 8,
     "review": "A considerably hard version of Jevil, if you are looking for a challange you've came to the right place!.",
     "tags": ["Jevil", "Secret Boss", "Chaos", "Deltarune"]
+  },
+  {
+    "id": "id-here-no-captial-Letters",
+    "name": "Game Name Here",
+    "image": "Images/PlaceHolder.png",
+    "hidden": true,
+    "creator": "Creator name here",
+    "link": "https://example.com",
+    "status": "Completed or beta",
+    "sans": false,
+    "gameplay": 5,
+    "soundEffects": 5,
+    "music": 5,
+    "controls": 5,
+    "looks": 5,
+    "overall": 10,
+    "review": "Review goes here.",
+    "tags": ["Tag1", "Tag2", "Tag3"]
   }
 ] 
