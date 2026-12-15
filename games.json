@@ -162,6 +162,24 @@
     "tags": ["Jevil", "Secret Boss", "Chaos", "Deltarune"]
   },
   {
+    "id": "five-nights-at-frickbears-3",
+    "name": "FNAFrickbears 3",
+    "image": "Images/PlaceHolder.png",
+    "hidden": false,
+    "creator": "Reeyuki",
+    "link": "https://reeyuki.github.io/frickbears3port/",
+    "status": "Completed or beta",
+    "sans": false,
+    "gameplay": 5,
+    "soundEffects": 5,
+    "music": 4,
+    "controls": 5,
+    "looks": 5,
+    "overall": 9.5,
+    "review": "Honestly it's cinema. if you like FNAF but you think that its gotten a bit bland this is for you.",
+    "tags": ["FNAF", "Frickbears 3"]
+  },
+  {
     "id": "id-here-no-captial-Letters",
     "name": "Game Name Here",
     "image": "Images/PlaceHolder.png",
@@ -178,5 +196,3 @@
     "overall": 10,
     "review": "Review goes here.",
     "tags": ["Tag1", "Tag2", "Tag3"]
-  }
-] 
